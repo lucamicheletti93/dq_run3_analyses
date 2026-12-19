@@ -47,7 +47,7 @@ void readSim() {
     for (int iEntry = 0;iEntry < nEntries;iEntry++) {
         ntuple->GetEntry(iEntry);
         if (pTOnia > 20) continue;
-        if (yOnia < 2.5 && yOnia > 4) continue;
+        if (yOnia < 2.5 || yOnia > 4) continue;
         if (absPdg == 443) {
             hPtJpsi->Fill(pTOnia);
             hNchMidJpsi->Fill(nchMid);
