@@ -10,6 +10,8 @@ void paper_results() {
     // ***************************************************************************************** //
     // Theory predictions from THU
     // ***************************************************************************************** //
+    gStyle->SetHatchesSpacing(1.0);
+    
     string fInNameTHUFwdCentr020 = "jpsi_raa_thu_fwd_0_100.dat";
     TGraphAsymmErrors *graTHUFwdCentr0100CentrVal = DoGraphFromTHU(fInNameTHUFwdCentr020);
     graTHUFwdCentr0100CentrVal->SetLineColorAlpha(kAzure+4,0.5);
@@ -167,7 +169,7 @@ void paper_results() {
     lineUnity->SetLineStyle(kDashed);
 
     // Plots
-    TCanvas *canvasRaaJpsiFwd = new TCanvas("canvasRaaJpsiFwd", "", 1600, 600);
+    TCanvas *canvasRaaJpsiFwd = new TCanvas("canvasRaaJpsiFwd", "", 1200, 600);
     TPad* pad11 = new TPad("pad11", "Theory", 0, 0, 0.5, 1);
     TPad* pad12 = new TPad("pad12", "Data", 0.5, 0, 1, 1);
 
@@ -194,7 +196,7 @@ void paper_results() {
 
     latexTitle->DrawLatex(0.15, 0.88, "ALICE, J/#psi#rightarrow#mu^{+}#mu^{-}, 2.5 < #it{y} < 4");
 
-    TLegend *legendRaa1 = new TLegend(0.15,0.72,0.35,0.85);
+    TLegend *legendRaa1 = new TLegend(0.15,0.72,0.40,0.85);
     SetLegend(legendRaa1);
     legendRaa1->AddEntry(graTHUFwdCentr0100CentrVal,"Tsinghua Transport, Zhunag et al.","F");
     legendRaa1->AddEntry(graTAMUFwdCentr0100Total,"TAMU Transport, K. Fu et al.","F");
@@ -230,7 +232,7 @@ void paper_results() {
 
 
     /////////////
-    TCanvas *canvasRaaJpsiMid = new TCanvas("canvasRaaJpsiMid", "", 1600, 600);
+    TCanvas *canvasRaaJpsiMid = new TCanvas("canvasRaaJpsiMid", "", 1200, 600);
     TPad* pad21 = new TPad("pad21", "Theory", 0, 0, 0.5, 1);
     TPad* pad22 = new TPad("pad22", "Data", 0.5, 0, 1, 1);
 
